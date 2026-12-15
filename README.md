@@ -37,7 +37,7 @@ Each of six categories scores its **worst** flag, and the points add up:
 | Holders | one wallet >= 40% (3), top 10 >= 90% (3), deployer >= 20% (2) | top 1 >= 20% (1), top 10 >= 50% (1) or >= 70% (2), deployer >= 5% (1), < 300 holders (1) |
 | Liquidity | no real pool (critical), < $5K (critical), < $25K (3) | < $100K (2), < $250K (1), 24h volume over 20x liquidity (1) |
 | Age | oldest real pool < 6h (3), < 24h (2) | < 7 days (1) |
-| Trading | sells >= 80% of dollar flow in the recent trades (2) | sells >= 65% (1), one wallet >= 40% of sells while sells >= 50% of flow (1), almost no trades (1) |
+| Trading | sells >= 80% of dollar flow in the recent trades, and sell volume >= 2% of real liquidity (2) | sells >= 65% of flow and >= 2% of liquidity (1), one wallet >= 40% of sells (1), almost no trades (1). Heavy selling that is under 2% of liquidity is only noted: it does not move the pool |
 | Chain check | CoinGecko and the chain disagree on authorities (2) | RPC unavailable (1), rank-1 holder share disagrees with onchain supply (1) |
 
 **Looks OK** = 0-1 points. **Careful** = 2-5. **Avoid** = 6 or more, or any critical flag.

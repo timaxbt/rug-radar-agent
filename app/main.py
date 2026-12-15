@@ -495,14 +495,19 @@ async def agent(q: str):
                           "Heavy selling right now, or one wallet doing most of it, is how a rug often looks from the outside. A short window is a snapshot, not a trend.",
                           {"buys": tr["buys"], "sells": tr["sells"], "sshare": sshare})
             n5 = S5["n"]
-            if sshare >= 80:
-                fl.add("Trading", "bad", 2, f"Sells are {sshare:.0f}% of dollar flow in the last {tr['n']} trades", n5)
+            # selling only matters if it is big next to the liquidity that has to absorb it
+            rel = tr["sv"] / liq if liq else 1.0
+            lines.append(f"Sell volume is {100*rel:.1f}% of real liquidity" + ("" if rel >= 0.02 else " (under 2%, so it is not moving the pool)"))
+            if sshare >= 65 and rel >= 0.02:
+                fl.add("Trading", "bad" if sshare >= 80 else "warn", 2 if sshare >= 80 else 1,
+                       f"Sells are {sshare:.0f}% of dollar flow in the last {tr['n']} trades ({usd(tr['sv'])}, {100*rel:.1f}% of liquidity)", n5)
             elif sshare >= 65:
-                fl.add("Trading", "warn", 1, f"Sells are {sshare:.0f}% of dollar flow in the last {tr['n']} trades", n5)
-            if tr["top_w"] and tr["sv"] >= 1000 and tr["top_w_v"] / tr["sv"] >= 0.4 and sshare >= 50:
+                fl.add("Trading", "info", 0, f"Sells are {sshare:.0f}% of dollar flow, but only {usd(tr['sv'])} ({100*rel:.1f}% of liquidity), so it is not moving the pool", n5)
+            if tr["top_w"] and tr["sv"] >= 1000 and tr["top_w_v"] / tr["sv"] >= 0.4 and sshare >= 50 and rel >= 0.02:
                 fl.add("Trading", "warn", 1, f"One wallet ({short(tr['top_w'])}) made {100*tr['top_w_v']/tr['sv']:.0f}% of recent sell volume ({usd(tr['top_w_v'])})", n5)
-            if not any(f["cat"] == "Trading" for f in fl.items):
-                fl.add("Trading", "ok", 0, f"Flow looks balanced: {tr['buys']} buys vs {tr['sells']} sells, sells are {sshare:.0f}% of dollars", n5)
+            if not any(f["cat"] == "Trading" and f["sev"] != "info" for f in fl.items):
+                fl.add("Trading", "ok", 0, (f"Flow looks balanced: {tr['buys']} buys vs {tr['sells']} sells, sells are {sshare:.0f}% of dollars" if sshare < 65
+                       else f"Sells lead the flow ({sshare:.0f}%) but are small next to the liquidity ({100*rel:.1f}%)"), n5)
             yield S5
         else:
             S5 = run.step("Recent sell pressure", "onchain token trades", ep, at, bool(tj.get("data")),

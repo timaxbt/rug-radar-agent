@@ -1,7 +1,7 @@
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const STEP_PACE = 650;   // ms between revealed steps, so the log is readable
+const STEP_PACE = Number(new URLSearchParams(location.search).get('pace')) || 650;   // ms between revealed steps (?pace= is used by the demo recorder)
 let busy = false;
 
 function chip(sym, mint, extra) {
