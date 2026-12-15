@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rug Radar Agent · is this Solana token safe to touch?</title>
+<meta name="description" content="Paste a Solana token mint. An agent investigates it step by step with CoinGecko onchain data and Solana RPC, then says Looks OK, Careful or Avoid, with reasons.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2213%22 fill=%22none%22 stroke=%22%233ee08f%22 stroke-width=%223%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%224%22 fill=%22%233ee08f%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg class="mark" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" fill="none" stroke="#1f3a2d" stroke-width="2"/><circle cx="22" cy="22" r="12" fill="none" stroke="#1f3a2d" stroke-width="2"/><path d="M22 22 L22 3 A19 19 0 0 1 38.5 12.5 Z" fill="rgba(62,224,143,.35)"/><line x1="22" y1="22" x2="22" y2="3" stroke="#3ee08f" stroke-width="2.5" stroke-linecap="round"/><circle cx="31" cy="15" r="3" fill="#ff4d5e"/></svg>
+    <div>
+      <h1>RUG <b>RADAR</b> AGENT</h1>
+      <p class="tag">Paste a Solana token. The agent investigates, then says Looks OK, Careful or Avoid.</p>
+    </div>
+  </div>
+  <div class="top-r">
+    <div class="asof"><span class="dot"></span><span>rule-based agent · CoinGecko API + Solana RPC</span></div>
+    <a class="cg" href="https://www.coingecko.com/en/api" target="_blank" rel="noopener" title="Data by CoinGecko API"><img src="/static/brand/coingecko-api-lockup-dark.svg" alt="CoinGecko API"></a>
+  </div>
+</header>
+<main>
+  <section class="ask">
+    <form id="f" autocomplete="off">
+      <input id="q" placeholder="Solana mint address (or a ticker such as JUP)" spellcheck="false">
+      <button id="go" type="submit">Investigate</button>
+    </form>
+    <div class="chips"><span class="lbl">Established</span><span id="presets"></span></div>
+    <div class="chips"><span class="lbl">Fresh pools · new_pools</span><span id="fresh"><i class="muted">loading…</i></span></div>
+    <div class="chips"><span class="lbl">Trending now · trending_pools</span><span id="trend"><i class="muted">loading…</i></span></div>
+    <p class="src muted" id="ex-src"></p>
+  </section>
+  <section class="grid hidden" id="out">
+    <div class="col">
+      <div class="col-h"><h2>Investigation log</h2><span class="muted" id="trace-meta"></span></div>
+      <ol id="trace"></ol>
+    </div>
+    <div class="col sticky">
+      <div class="col-h"><h2>Verdict</h2><span class="muted" id="v-meta"></span></div>
+      <div id="verdict"><div class="wait">The verdict appears when the agent finishes its checks.</div></div>
+    </div>
+  </section>
+  <section class="how panel">
+    <h2>How the agent works</h2>
+    <p>A fixed plan runs five tool calls and then a rule engine. <b>1</b> Token info and security flags (<code>/onchain/networks/solana/tokens/{mint}/info</code>). <b>2</b> The mint account itself from a Solana RPC node, to cross-check authorities and supply. <b>3</b> Holder concentration (<code>…/top_holders</code>, Analyst plan). <b>4</b> Pools (<code>…/pools</code>): only SOL, USDC or USDT pairs count, and a pool whose reserve is over 1000× its 24h volume is dropped as fake. <b>5</b> Recent trades (<code>…/trades</code>) for sell pressure.</p>
+    <p>Each of six categories (Security, Holders, Liquidity, Age, Trading, Chain check) scores its worst flag. Points add up: <b>0-1 Looks OK</b>, <b>2-5 Careful</b>, <b>6+ Avoid</b>. A critical flag, such as no real pool or under $5K of liquidity, forces Avoid. No LLM writes the text, so every reason comes straight from a tool result and cites its step. This is a screen for obvious red flags, <b>not a guarantee</b>.</p>
+  </section>
+</main>
+<footer>
+  <div class="credit"><span>Data by</span><a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener"><img src="/static/brand/coingecko-api-lockup-dark.svg" alt="CoinGecko API"></a><span>· Solana RPC</span></div>
+  <div class="muted"><b>Not financial advice.</b> A verdict is a snapshot of public data, not a prediction. Built for the Superteam × CoinGecko Long Tail hackathon.</div>
+</footer>
+<script src="/static/app.js"></script>
+</body>
+</html>

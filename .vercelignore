@@ -1,0 +1,9 @@
+media/
+docs/
+scripts/
+.venv
+server.log
+*.log
+.env
+.env.*
+__pycache__/

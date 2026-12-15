@@ -1,0 +1,14 @@
+[project]
+name = "rug-radar-agent"
+version = "0.1.0"
+requires-python = ">=3.12"
+description = "A Solana token due-diligence agent: a step-by-step investigation with CoinGecko onchain data and Solana RPC, ending in Looks OK / Careful / Avoid."
+dependencies = [
+  "fastapi==0.140.13",
+  "uvicorn>=0.30",
+  "httpx>=0.27",
+]
+
+# Official Vercel FastAPI entrypoint. Locally: uvicorn app.main:app
+[tool.vercel]
+entrypoint = "app.main:app"
