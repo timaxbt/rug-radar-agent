@@ -3,7 +3,7 @@ Chrome DevTools screencast frames with real timestamps; ffmpeg builds the video.
 with the text that was on screen for every token (steps, verdict card) and the UTC time it was captured.
 usage: python scripts/record_demo.py [base_url] [target_seconds]
 """
-import asyncio, base64, json, subprocess, sys, time
+import asyncio, base64, json, re, subprocess, sys, time
 from datetime import datetime, timezone
 from pathlib import Path
 from playwright.async_api import async_playwright
@@ -178,7 +178,8 @@ async def investigate(page, mint, pace, intro, dwell_verdict):
     await scroll(page, "#out", 30, 1000); await page.wait_for_timeout(300)
     why = d["why"]
     first = why[0] if why else "No red flags or cautions fired."
-    await cap(page, "Verdict: " + d["verdict"].title() + ". " + ". Reason: " + first.rsplit(" step ", 1)[0])
+    reason = re.sub(r"\s*step \d+\s*$", "", re.sub(r"^[!✓i]\s*", "", first))
+    await cap(page, "Verdict: " + d["verdict"].title() + ". " + reason + ("" if reason.endswith(".") else "."))
     await hover(page, "#verdict .pill", 0, steps=26, fx=.5); await page.wait_for_timeout(dwell_verdict[0])
     await cap(page, "Six categories, each scored by its worst flag. Every reason cites its step.")
     await hover(page, "#verdict .cat", 0, steps=18); await page.wait_for_timeout(500)

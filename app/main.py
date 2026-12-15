@@ -486,7 +486,7 @@ async def agent(q: str):
             tot = tr["bv"] + tr["sv"]
             sshare = 100 * tr["sv"] / tot if tot else 0
             a, b = parse_ts(tr["start"]), parse_ts(tr["end"])
-            span = f"{(b - a).total_seconds() / 60:.0f} min" if a and b else "n/a"
+            span = ("under 1 min" if (b - a).total_seconds() < 60 else f"{(b - a).total_seconds() / 60:.0f} min") if a and b else "n/a"
             lines = [f"Last {tr['n']} trades in counted pools ({span}, {tr['start']} to {tr['end']}): {tr['buys']} buys, {tr['sells']} sells",
                      f"Buy volume {usd(tr['bv'])} · sell volume {usd(tr['sv'])} · sells are {sshare:.0f}% of dollar flow"]
             if tr["top_w"] and tr["sv"] > 0:
