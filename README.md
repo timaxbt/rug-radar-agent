@@ -57,6 +57,13 @@ The CoinGecko key is read from the environment on the server only. It is never s
 ## API
 `GET /api/run?q=<mint or ticker>` streams newline-delimited JSON: `step` events, then one `verdict` event. Results are cached for 5 minutes.
 
+## Screenshots
+| Established token: Looks OK | Trending token: Careful | Brand-new pool: Avoid |
+|---|---|---|
+| ![Looks OK](docs/screenshots/01-established-looks-ok.png) | ![Careful](docs/screenshots/02-trending-careful.png) | ![Avoid](docs/screenshots/03-fresh-pool-avoid.png) |
+
+These are real runs of the live app on 2026-12-15 (UTC) against live CoinGecko data. Verdicts change as the market moves, so run it yourself.
+
 ## Limitations (honest ones)
 - It is a screen for obvious red flags, not proof of safety. A scam can pass, and a legitimate token can be flagged. **Not financial advice.**
 - Top holders cannot tell a team treasury, vesting or exchange wallet from a whale, so concentration only adds caution points. It cannot catch a rug built from many linked wallets.
